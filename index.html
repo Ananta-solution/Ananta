@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ananta – Coming Soon</title>
+<meta name="description" content="Ananta is an AI startup building something limitless. Launching soon.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    color:#fff;text-align:center;padding:24px;
+    background:radial-gradient(circle at 20% 20%,#2b1b6b 0,transparent 45%),
+               radial-gradient(circle at 80% 80%,#0b6b7a 0,transparent 45%),#07070f;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:640px;width:100%}
+  .logo{font-size:1.1rem;letter-spacing:.5em;text-transform:uppercase;color:#9aa4ff;margin-bottom:28px}
+  h1{
+    font-size:clamp(2.6rem,9vw,5rem);line-height:1.05;margin-bottom:16px;
+    background:linear-gradient(90deg,#a78bfa,#38bdf8);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  p.sub{color:#b8bdd6;font-size:1.1rem;line-height:1.6;margin-bottom:36px}
+  .count{display:flex;gap:12px;justify-content:center;margin-bottom:36px}
+  .box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+       border-radius:14px;padding:14px 10px;min-width:72px;backdrop-filter:blur(6px)}
+  .box span{display:block;font-size:1.8rem;font-weight:700}
+  .box small{font-size:.7rem;text-transform:uppercase;color:#9aa4ff;letter-spacing:.1em}
+  form{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  input{flex:1 1 240px;padding:14px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.15);
+        background:rgba(255,255,255,.07);color:#fff;font-size:1rem;outline:none}
+  input:focus{border-color:#a78bfa}
+  button{padding:14px 24px;border:0;border-radius:10px;font-size:1rem;font-weight:600;cursor:pointer;
+         color:#07070f;background:linear-gradient(90deg,#a78bfa,#38bdf8)}
+  button:hover{opacity:.9}
+  #msg{margin-top:14px;min-height:1.2em;color:#7ee7b0;font-size:.95rem}
+  footer{margin-top:48px;color:#6b7194;font-size:.85rem}
+  footer a{color:#9aa4ff;text-decoration:none;margin:0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">Ananta</div>
+  <h1>Something limitless is coming.</h1>
+  <p class="sub">We're building the next generation of AI. Join the waitlist to get early access when we launch.</p>
+
+  <div class="count" id="count">
+    <div class="box"><span id="d">00</span><small>Days</small></div>
+    <div class="box"><span id="h">00</span><small>Hours</small></div>
+    <div class="box"><span id="m">00</span><small>Minutes</small></div>
+    <div class="box"><span id="s">00</span><small>Seconds</small></div>
+  </div>
+
+  <!-- Replace YOUR_FORM_ID with your Formspree form ID (see steps below) -->
+  <form id="form" action="https://formspree.io/f/mwlbroyd" method="POST">
+    <input type="email" name="email" placeholder="Enter your email" required>
+    <button type="submit">Notify me</button>
+  </form>
+  <div id="msg"></div>
+
+  <footer>
+    © 2027 Ananta
+    
+
+<script>
+  // Set your launch date here
+  const launch = new Date("2027-04-01T00:00:00+05:30").getTime();
+  const pad = n => String(n).padStart(2,"0");
+  function tick(){
+    let diff = Math.max(0, launch - Date.now());
+    document.getElementById("d").textContent = pad(Math.floor(diff/864e5));
+    document.getElementById("h").textContent = pad(Math.floor(diff/36e5)%24);
+    document.getElementById("m").textContent = pad(Math.floor(diff/6e4)%60);
+    document.getElementById("s").textContent = pad(Math.floor(diff/1e3)%60);
+  }
+  tick(); setInterval(tick,1000);
+
+  // Submit without leaving the page
+  document.getElementById("form").addEventListener("submit", async e=>{
+    e.preventDefault();
+    const f = e.target, msg = document.getElementById("msg");
+    try{
+      const r = await fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});
+      msg.style.color = r.ok ? "#7ee7b0" : "#ff8a8a";
+      msg.textContent = r.ok ? "Thanks! We'll keep you posted." : "Something went wrong. Try again.";
+      if(r.ok) f.reset();
+    }catch{ msg.style.color="#ff8a8a"; msg.textContent="Network error. Try again."; }
+  });
+</script>
+</body>
+</html>
